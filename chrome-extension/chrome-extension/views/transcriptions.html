@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcriptions - Call Recorder</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="app" class="page transcriptions-page dark-mode">
+  <main class="transcriptions-main">
+    <header class="transcriptions-header">
+      <div>
+        <p class="settings-eyebrow">AUDIO RECORDER</p>
+        <h1>Transcriptions</h1>
+        <p>Only transcriptions are kept. Audio waits on this device just until it has been transcribed, then it is deleted.</p>
+      </div>
+      <div class="transcriptions-actions">
+        <button id="refreshTranscriptions" class="recorder-button">Refresh</button>
+        <button id="transcriptionSettings" class="recorder-button" title="Transcription settings">Settings</button>
+        <button id="closeTranscriptions" class="recorder-button" title="Close transcriptions">Close</button>
+      </div>
+    </header>
+
+    <section id="pendingSection" hidden>
+      <h2 class="transcription-section-title">Waiting to be transcribed</h2>
+      <p id="pendingStatus" class="transcription-status" aria-live="polite"></p>
+      <section id="pendingList" class="transcription-list" aria-label="Recordings waiting to be transcribed"></section>
+    </section>
+
+    <h2 class="transcription-section-title">Saved transcriptions</h2>
+    <p id="transcriptionStatus" class="transcription-status" aria-live="polite">Loading transcriptions...</p>
+    <section id="transcriptionList" class="transcription-list" aria-label="Saved transcriptions"></section>
+
+    <nav id="transcriptionPagination" class="transcription-pagination" aria-label="Transcription pages" hidden>
+      <button id="previousPage" class="recorder-button">Previous</button>
+      <p id="pageSummary" aria-live="polite"></p>
+      <button id="nextPage" class="recorder-button">Next</button>
+    </nav>
+  </main>
+  <script src="../config.js"></script>
+  <script src="../db.js"></script>
+  <script src="../transcriptions.js"></script>
+</body>
+</html>

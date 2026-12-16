@@ -1,0 +1,70 @@
+<!-- Help page describing setup and recording behavior. -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio Recorder Help</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="app" class="page settings-page help-page dark-mode">
+  <main class="settings-content">
+    <header class="settings-header help-header">
+      <p class="settings-eyebrow">AUDIO RECORDER</p>
+      <h1>Troubleshooting</h1>
+      <p>Quick checks for common recording problems.</p>
+    </header>
+
+    <section class="recorder-panel settings-section help-topic" aria-labelledby="recordingTitle">
+      <h2 id="recordingTitle">Recording does not start</h2>
+      <ul>
+        <li>Make sure the active tab is the video-call page. It works on any website, but not on a tab that is still loading.</li>
+        <li>Internal browser pages such as <code>chrome://</code>, <code>edge://</code>, and <code>about:blank</code> cannot be captured.</li>
+        <li>Open the extension popup on the call tab and press Record to authorize tab capture.</li>
+        <li>If the popup reports that <code>getMediaStreamId</code> is undefined, reload the extension from <code>chrome://extensions</code> so its tab-capture permission is applied.</li>
+      </ul>
+    </section>
+
+    <section class="recorder-panel settings-section help-topic" aria-labelledby="microphoneTitle">
+      <h2 id="microphoneTitle">Microphone is not working</h2>
+      <ul>
+        <li>Open <a href="options.html">Settings</a> and select Grant microphone permission.</li>
+        <li>If Chrome blocks the request, allow microphone access in Chrome's extension or site permissions.</li>
+        <li>Recording can still capture tab audio when microphone access is unavailable.</li>
+      </ul>
+    </section>
+
+    <section class="recorder-panel settings-section help-topic" aria-labelledby="automaticTitle">
+      <h2 id="automaticTitle">Automatic recording does not activate</h2>
+      <ul>
+        <li>Turn on Automatic recording in <a href="options.html">Settings</a>. It is off by default because it records calls on every website you visit.</li>
+        <li>Automatic capture starts when the page receives an incoming WebRTC audio track; it does not start from the join-call button. Calls that do not use WebRTC in the page cannot be captured this way; use the popup's Record button.</li>
+        <li>If the network or WebRTC connection drops, the current audio is saved as a numbered part and transcribed separately. Recording starts a new part after the peer connection reconnects.</li>
+        <li>Open the page's developer tools (F12), go to Console and filter by <code>[AR hook]</code>. You should see "Installed" when the page loads and "Call detected" when an audio track is detected.</li>
+        <li>If "Installed" never appears, reload the page (the extension only loads on pages opened after it was installed or updated). If it appears but the call is never detected, use the popup's Record button instead.</li>
+        <li>Manual and automatic recording cannot run at the same time.</li>
+      </ul>
+    </section>
+
+    <section class="recorder-panel settings-section help-topic" aria-labelledby="saveTitle">
+      <h2 id="saveTitle">Recording cannot be saved</h2>
+      <ul>
+        <li>Check the browser console for errors from the offscreen document.</li>
+        <li>Confirm the current page allows <code>MediaRecorder</code> and <code>AudioContext</code>.</li>
+        <li>Verify the extension has its Storage permission.</li>
+      </ul>
+    </section>
+
+    <section class="recorder-panel settings-section help-topic" aria-labelledby="apiTitle">
+      <h2 id="apiTitle">Recording is not sent to the API</h2>
+      <ul>
+        <li>The extension checks <code>/health</code> every 15 seconds. While the API is unavailable, audio remains in local storage and is sent after the API responds again.</li>
+        <li>Open Settings and enter the API address and key under <em>Transcription service</em>. The key must match <code>TRANSCRIPTIONS_API_KEY</code> on the server.</li>
+        <li>For an <code>http</code> server that is not localhost, Chrome asks for permission when you save the address.</li>
+        <li>Open the transcriptions page: recordings still waiting appear at the top, where you can retry a failed one. After five failed attempts a recording stops retrying until you press Retry. Audio is deleted from this device as soon as its transcription is saved.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="../help.js"></script>
+</body>
+</html>

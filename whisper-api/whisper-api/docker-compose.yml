@@ -1,0 +1,61 @@
+# CPU (works anywhere):      docker compose up -d --build
+# NVIDIA GPU:                docker compose --profile gpu up -d --build whisper-api-gpu
+# Whisper options can be set in a .env file next to this one (see Project-Overview.md).
+services:
+  whisper-api:
+    build:
+      context: .
+      args:
+        WHISPER_MODEL: ${WHISPER_MODEL:-small}
+    ports:
+      - "8003:8003"
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-auto}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-auto}
+      WHISPER_CPU_THREADS: ${WHISPER_CPU_THREADS:-}
+      WHISPER_NUM_WORKERS: ${WHISPER_NUM_WORKERS:-1}
+      WHISPER_BATCH_SIZE: ${WHISPER_BATCH_SIZE:-8}
+      WHISPER_PRELOAD: ${WHISPER_PRELOAD:-true}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-300}
+      MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-1}
+      TRANSCRIPTIONS_DB_PATH: /data/transcriptions.sqlite3
+      TRANSCRIPTIONS_API_KEY: ${TRANSCRIPTIONS_API_KEY:-}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-}
+    volumes:
+      - transcriptions-data:/data
+    restart: unless-stopped
+
+  whisper-api-gpu:
+    profiles: ["gpu"]
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    ports:
+      - "8003:8003"
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-large-v3}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-auto}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-auto}
+      WHISPER_CPU_THREADS: ${WHISPER_CPU_THREADS:-}
+      WHISPER_NUM_WORKERS: ${WHISPER_NUM_WORKERS:-1}
+      WHISPER_BATCH_SIZE: ${WHISPER_BATCH_SIZE:-16}
+      WHISPER_PRELOAD: ${WHISPER_PRELOAD:-true}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-300}
+      MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-1}
+      TRANSCRIPTIONS_DB_PATH: /data/transcriptions.sqlite3
+      TRANSCRIPTIONS_API_KEY: ${TRANSCRIPTIONS_API_KEY:-}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-}
+    volumes:
+      - transcriptions-data:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  transcriptions-data:

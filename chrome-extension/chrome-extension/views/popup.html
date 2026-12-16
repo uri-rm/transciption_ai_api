@@ -1,0 +1,67 @@
+<!-- Popup interface for recording controls and live status. -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Call Recorder</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="app" class="dark-mode">
+  <div class="recorder-panel">
+    <div class="topbar">
+      <h1 class="recorder-title"><span class="dot" id="dot"></span>Call Recorder</h1>
+      <div class="topbar-actions">
+        <button id="help" class="linkbtn utility-button" title="Help" aria-label="Help">
+          <svg class="utility-icon" aria-hidden="true"><use href="#help-icon"></use></svg>
+        </button>
+        <button id="settings" class="linkbtn utility-button settings-button" title="Settings" aria-label="Settings">
+          <svg class="utility-icon" aria-hidden="true"><use href="#settings-icon"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="recorder-readout" aria-live="polite">
+      <div class="timer" id="timer">00:00</div>
+      <p class="recorder-status" id="status">Ready to record the current tab</p>
+    </div>
+    <p id="apiStatus" class="api-status" aria-live="polite">Checking transcription API…</p>
+
+    <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+    <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="record-icon" viewBox="0 0 640 640">
+        <path fill="currentColor" d="M64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320zM320 224C373 224 416 267 416 320C416 373 373 416 320 416C267 416 224 373 224 320C224 267 267 224 320 224zM320 464C399.5 464 464 399.5 464 320C464 240.5 399.5 176 320 176C240.5 176 176 240.5 176 320C176 399.5 240.5 464 320 464zM320 352C337.7 352 352 337.7 352 320C352 302.3 337.7 288 320 288C302.3 288 288 302.3 288 320C288 337.7 302.3 352 320 352z" />
+      </symbol>
+      <symbol id="stop-icon" viewBox="0 0 640 640">
+        <path fill="currentColor" d="M176 96C149.5 96 128 117.5 128 144L128 496C128 522.5 149.5 544 176 544L240 544C266.5 544 288 522.5 288 496L288 144C288 117.5 266.5 96 240 96L176 96zM400 96C373.5 96 352 117.5 352 144L352 496C352 522.5 373.5 544 400 544L464 544C490.5 544 512 522.5 512 496L512 144C512 117.5 490.5 96 464 96L400 96z" />
+      </symbol>
+      <symbol id="settings-icon" viewBox="0 0 640 640">
+        <path fill="currentColor" d="M259.1 73.5C262.1 58.7 275.2 48 290.4 48L350.2 48C365.4 48 378.5 58.7 381.5 73.5L396 143.5C410.1 149.5 423.3 157.2 435.3 166.3L503.1 143.8C517.5 139 533.3 145 540.9 158.2L570.8 210C578.4 223.2 575.7 239.8 564.3 249.9L511 297.3C511.9 304.7 512.3 312.3 512.3 320C512.3 327.7 511.8 335.3 511 342.7L564.4 390.2C575.8 400.3 578.4 417 570.9 430.1L541 481.9C533.4 495 517.6 501.1 503.2 496.3L435.4 473.8C423.3 482.9 410.1 490.5 396.1 496.6L381.7 566.5C378.6 581.4 365.5 592 350.4 592L290.6 592C275.4 592 262.3 581.3 259.3 566.5L244.9 496.6C230.8 490.6 217.7 482.9 205.6 473.8L137.5 496.3C123.1 501.1 107.3 495.1 99.7 481.9L69.8 430.1C62.2 416.9 64.9 400.3 76.3 390.2L129.7 342.7C128.8 335.3 128.4 327.7 128.4 320C128.4 312.3 128.9 304.7 129.7 297.3L76.3 249.8C64.9 239.7 62.3 223 69.8 209.9L99.7 158.1C107.3 144.9 123.1 138.9 137.5 143.7L205.3 166.2C217.4 157.1 230.6 149.5 244.6 143.4L259.1 73.5zM320.3 400C364.5 399.8 400.2 363.9 400 319.7C399.8 275.5 363.9 239.8 319.7 240C275.5 240.2 239.8 276.1 240 320.3C240.2 364.5 276.1 400.2 320.3 400z" />
+      </symbol>
+      <symbol id="help-icon" viewBox="0 0 640 640">
+        <path fill="currentColor" d="M320 64C178.6 64 64 178.6 64 320S178.6 576 320 576S576 461.4 576 320S461.4 64 320 64zM320 528C205.1 528 112 434.9 112 320S205.1 112 320 112S528 205.1 528 320S434.9 528 320 528zM320 160C260.4 160 212 208.4 212 268C212 281.3 222.7 292 236 292S260 281.3 260 268C260 234.9 286.9 208 320 208S380 234.9 380 268C380 292.8 366.2 305.7 344.4 322.6C318.4 342.7 292 364.7 292 408V416C292 429.3 302.7 440 316 440S340 429.3 340 416V408C340 388.2 351.6 377.8 373.8 360.6C398.7 341.3 428 317.6 428 268C428 208.4 379.6 160 320 160zM320 464C302.3 464 288 478.3 288 496S302.3 528 320 528S352 513.7 352 496S337.7 464 320 464z" />
+      </symbol>
+    </svg>
+
+    <div class="recorder-controls" id="recorderControls">
+      <button id="start" class="recorder-button recorder-button--primary recorder-button--icon" title="Start recording" aria-label="Start recording">
+        <svg class="control-icon" aria-hidden="true"><use href="#record-icon"></use></svg>
+      </button>
+      <button id="stop" class="recorder-button recorder-button--danger recorder-button--icon" title="Stop recording" aria-label="Stop recording" disabled>
+        <svg class="control-icon" aria-hidden="true"><use href="#stop-icon"></use></svg>
+      </button>
+    </div>
+
+    <div class="recorder-options">
+      <label><input type="checkbox" id="mic" checked> Include my microphone</label>
+    </div>
+    <div class="transcriptions-link">
+      <button id="viewTranscriptions" class="recorder-button">View transcriptions</button>
+    </div>
+    <p class="note" id="note" hidden></p>
+  </div>
+
+  <script src="../config.js"></script>
+  <script src="../db.js"></script>
+  <script src="../popup.js"></script>
+</body>
+</html>
